@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soloveiko (Соловейко) — Ukrainian for Cristina</title>
+  <meta name="description" content="A warm, gamified Ukrainian ⇄ Italian ⇄ English revision app with spaced repetition, deterministic translation checks, Anki import, and optional AI coaching." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>" />
+  <link rel="stylesheet" href="./css/styles.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Go to home" style="cursor:pointer;">
+        <span class="brand-logo" aria-hidden="true">🌻</span>
+        <div class="brand-text">
+          <span class="brand-name">Soloveiko <span style="opacity:0.75;font-weight:500;">Соловейко</span></span>
+          <span class="brand-sub">Ukrainian ⇄ Italian ⇄ English</span>
+        </div>
+      </div>
+
+      <div class="topbar-pills" aria-label="Study progress">
+        <span class="pill pill-gold" title="Daily streak">
+          <strong id="hudStreak">0</strong> day streak
+        </span>
+        <span class="pill pill-blue" title="Total XP">
+          <strong id="hudXp">0</strong> XP
+        </span>
+        <span class="pill pill-green" title="Current level">
+          <strong id="hudLevel">Lv 1</strong>
+          <span id="hudLevelTitle">Seedling</span>
+        </span>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle icon-btn" type="button" title="Toggle light / dark theme" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button class="nav-tab active" data-view="home" type="button">Home</button>
+      <button class="nav-tab" data-view="practice" type="button">Practice</button>
+      <button class="nav-tab" data-view="library" type="button">Library</button>
+    </nav>
+
+    <main id="appMain" class="app-main" aria-live="polite"></main>
+
+    <footer style="text-align:center;color:var(--muted);font-size:0.85rem;padding:2rem 0 1rem;border-top:1px solid var(--border);margin-top:2.5rem;">
+      Made for Cristina · Ukrainian, Italian &amp; English · Saved locally in your browser
+    </footer>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <div id="confettiLayer" style="position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden;" aria-hidden="true"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

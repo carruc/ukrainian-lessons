@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Gift for Cristina 🌻</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>" />
+  <style>
+    :root {
+      --bg: #FCF9F2;
+      --surface: #FFFFFF;
+      --border: rgba(120, 90, 20, 0.14);
+      --text: #2D261C;
+      --muted: #6E614C;
+      --gold: #E5A00D;
+      --gold-dark: #C88A08;
+      --gold-soft: #FEF3C7;
+      --gold-border: #FDE68A;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #DBEAFE;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin: 0 0 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0 0 36px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Interactive Gift Box */
+    .gift-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: inline-block;
+      margin: 8px auto 24px;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gift-btn:focus-visible .gift {
+      outline: 3px solid var(--blue);
+      outline-offset: 12px;
+      border-radius: 14px;
+    }
+
+    .gift {
+      position: relative;
+      width: 184px;
+      height: 168px;
+      margin: 0 auto;
+      transition: transform 0.22s ease;
+    }
+    .gift-btn:hover .gift:not(.opened) {
+      transform: translateY(-6px) rotate(-1.5deg);
+    }
+
+    /* Gift Lid */
+    .gift-lid {
+      position: absolute;
+      top: 18px;
+      left: -8px;
+      width: 200px;
+      height: 44px;
+      background: linear-gradient(180deg, #F5B82E 0%, #E5A00D 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(146, 96, 10, 0.25);
+      box-shadow: 0 6px 14px -6px rgba(120, 75, 0, 0.25);
+      z-index: 3;
+      transform-origin: left bottom;
+      transition: transform 0.75s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.6s ease;
+    }
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 100%;
+      background: var(--blue);
+    }
+
+    /* Bow on top */
+    .gift-bow {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 30px;
+      z-index: 4;
+    }
+    .bow-loop {
+      position: absolute;
+      top: 2px;
+      width: 34px;
+      height: 26px;
+      border: 8px solid var(--blue);
+      border-radius: 50% 50% 4px 50%;
+      transform: rotate(-18deg);
+    }
+    .bow-loop.right {
+      right: 0;
+      border-radius: 50% 50% 50% 4px;
+      transform: rotate(18deg);
+    }
+    .bow-knot {
+      position: absolute;
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1D4ED8;
+    }
+
+    /* Gift Body */
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 184px;
+      height: 112px;
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      border-radius: 0 0 12px 12px;
+      border: 1px solid rgba(180, 125, 10, 0.25);
+      box-shadow: 0 18px 34px -18px rgba(120, 80, 10, 0.35);
+      z-index: 2;
+      overflow: hidden;
+    }
+    .gift-body::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 100%;
+      background: var(--blue);
+    }
+
+    /* Sunflower peeking out inside */
+    .gift-surprise {
+      position: absolute;
+      left: 50%;
+      top: 52px;
+      transform: translate(-50%, 10px) scale(0.4);
+      font-size: 64px;
+      line-height: 1;
+      z-index: 1;
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.12s, opacity 0.45s ease 0.12s;
+    }
+
+    /* Opened state */
+    .gift.opened .gift-lid {
+      transform: translate(-42px, -96px) rotate(-38deg);
+      opacity: 0.9;
+    }
+    .gift.opened .gift-surprise {
+      transform: translate(-50%, -48px) scale(1);
+      opacity: 1;
+    }
+
+    .tap-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+      transition: opacity 0.3s ease;
+    }
+    .tap-hint.hidden { opacity: 0; pointer-events: none; }
+
+    /* Revealed Gift Card */
+    .reveal-card {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 32px -18px rgba(120, 80, 10, 0.25);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s, max-height 0.55s ease, padding 0.4s ease;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+    .reveal-card.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      max-height: 460px;
+      padding: 26px 24px;
+    }
+
+    .reveal-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+    .reveal-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--blue-hover); }
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: #8A5804;
+    }
+    .btn-gold:hover { background: #FDECB2; border-color: var(--gold); }
+
+    .mac-steps {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .mac-steps strong { color: var(--text); }
+    .mac-steps ol { margin: 6px 0 0; padding-left: 18px; }
+
+    /* Confetti layer */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translate(var(--dx, 0px), 105vh) rotate(var(--rot, 360deg));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+  <main class="stage">
+    <p class="eyebrow">Christmas Gift · Soloveiko</p>
+    <h1>For Cristina</h1>
+    <p class="subtitle" id="sub">A little something to make your Ukrainian practice brighter every day.</p>
+
+    <button type="button" class="gift-btn" id="giftBtn" aria-label="Tap to unwrap your gift">
+      <div class="gift" id="giftBox">
+        <div class="gift-surprise" aria-hidden="true">🌻</div>
+        <div class="gift-lid">
+          <div class="gift-bow">
+            <span class="bow-loop"></span>
+            <span class="bow-loop right"></span>
+            <span class="bow-knot"></span>
+          </div>
+        </div>
+        <div class="gift-body"></div>
+      </div>
+    </button>
+
+    <div class="tap-hint" id="tapHint">Tap the gift to unwrap it</div>
+
+    <section class="reveal-card" id="revealCard" aria-live="polite">
+      <h2>Soloveiko (Соловейко)</h2>
+      <p>
+        Your personal <strong>Ukrainian · Italian · English</strong> revision app — with spaced-repetition flashcards, quizzes, sentence builder, a 26-week streak tracker, and Anki deck import.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="../soloveiko-ukrainian-for-cristina.zip" download>Download for MacBook (.zip)</a>
+        <a class="btn btn-gold" href="../index.html">Open Soloveiko right now →</a>
+      </div>
+      <div class="mac-steps">
+        <strong>How to open on your MacBook:</strong>
+        <ol>
+          <li>Unzip <code>soloveiko-ukrainian-for-cristina.zip</code>.</li>
+          <li>Double-click <strong>Start Ukrainian Lessons.command</strong> (first time: right-click → Open).</li>
+          <li>Your browser opens automatically — progress saves locally!</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const giftBtn = document.getElementById('giftBtn');
+    const giftBox = document.getElementById('giftBox');
+    const tapHint = document.getElementById('tapHint');
+    const revealCard = document.getElementById('revealCard');
+    const sub = document.getElementById('sub');
+    const confettiLayer = document.getElementById('confetti');
+    let opened = false;
+
+    function launchConfetti() {
+      const colors = ['#E5A00D', '#FACC15', '#2563EB', '#60A5FA', '#FDE68A', '#15803D'];
+      for (let i = 0; i < 64; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti';
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.background = colors[i % colors.length];
+        el.style.setProperty('--dx', ((Math.random() - 0.5) * 240) + 'px');
+        el.style.setProperty('--rot', ((Math.random() - 0.5) * 900) + 'deg');
+        el.style.animationDuration = (2.1 + Math.random() * 1.8) + 's';
+        el.style.animationDelay = (Math.random() * 0.4) + 's';
+        confettiLayer.appendChild(el);
+        setTimeout(() => el.remove(), 4200);
+      }
+    }
+
+    function unwrap() {
+      if (opened) {
+        launchConfetti();
+        return;
+      }
+      opened = true;
+      giftBox.classList.add('opened');
+      tapHint.classList.add('hidden');
+      sub.textContent = 'Merry Christmas! Hope you enjoy learning with it every day.';
+      revealCard.classList.add('show');
+      launchConfetti();
+    }
+
+    giftBtn.addEventListener('click', unwrap);
+  </script>
+</body>
+</html>
